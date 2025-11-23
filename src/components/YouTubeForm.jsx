@@ -6,7 +6,7 @@ import {yupResolver} from '@hookform/resolvers/yup';
 // let renderCount = 0;
 
 const schema = yup.object({
-  username: yup.string().required("Username is required").min(3, "Must be at least 3 characters"),
+  username: yup.string().required("Username is required").min(3, "Username must be at least 3 characters"),
   email: yup.string().email("Invalid email format").required("Email is required"),
   channel: yup.string().required("Channel is required")
 })
@@ -25,7 +25,7 @@ export const YouTubeForm = () => {
   return (
     <div>
       {/* <h1>Count = ({renderCount/2})</h1> React Strict Mode renders twice in dev mode */}
-        <form onSubmit= {handleSubmit(onSubmit)}>
+        <form onSubmit= {handleSubmit(onSubmit)} noValidate>
             <label htmlFor="username">Username</label>
             <input type="text" id='username' {...register("username")} />
 
