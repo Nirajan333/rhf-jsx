@@ -17,7 +17,8 @@ const schema = yup.object({
   channel: yup.string().required("Channel is required"),
   comments: yup.string(),
   gender: yup.string().required("Gender is required"),
-  country: yup.string().required("Country is required")
+  country: yup.string().required("Country is required"),
+  food: yup.array().min(1, "Select at least one food you like")
 });
 
 export const OurForm = () => {
@@ -74,7 +75,16 @@ export const OurForm = () => {
           <option value="India">India</option>
           <option value="China">China</option>
         </select>
-
+        <p>What Foods Do You Like:</p>
+        <input type="checkbox" id="pizza" value="pizza" {...register("food")}/>
+        <label for="pizza">Pizza</label>
+        <input type="checkbox" id="burger" value="burger" {...register("food")}/>
+        <label for="burger">Burger</label>
+        <input type="checkbox" id="sushi" value="sushi" {...register("food")}/>
+        <label for="sushi">Sushi</label>
+        <input type="checkbox" id="momo" value="momo" {...register("food")}/>
+        <label for="momo">Momo</label>
+        <br/><br/>
         <button>Submit</button>
       </form>
       <DevTool control={control} />
