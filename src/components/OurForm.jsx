@@ -18,7 +18,7 @@ const schema = yup.object({
   comments: yup.string(),
   gender: yup.string().required("Gender is required"),
   country: yup.string().required("Country is required"),
-  food: yup.array().min(1, "Select at least one food you like")
+  food: yup.array().min(1, "Select at least one food you like").nullable()
 });
 
 export const OurForm = () => {
@@ -40,16 +40,16 @@ export const OurForm = () => {
       {/* <h1>Count = ({renderCount/2})</h1> React Strict Mode renders twice in dev mode */}
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <label htmlFor="username">Username</label>
-        <input type="text" id="username" {...register("username")} />
+        <input type="text" id="username" placeholder={errors.username?.message} {...register("username")} />
 
         <label htmlFor="email">Email</label>
-        <input type="email" id="email" {...register("email")} />
+        <input type="email" id="email" placeholder={errors.email?.message}  {...register("email")} />
 
         <label htmlFor="channel">Channel</label>
-        <input type="text" id="channel" {...register("channel")} />
+        <input type="text" id="channel" placeholder={errors.channel?.message}  {...register("channel")} />
 
         <label htmlFor="comments">Comments</label>
-        <textarea id="comments" {...register("comments")} />
+        <textarea id="comments" placeholder={errors.comments?.message}  {...register("comments")} />
 
         <p>Select your gender</p>
         <label for="male">Male</label>
@@ -67,7 +67,7 @@ export const OurForm = () => {
         <input type="radio" id="other" value="other" {...register("gender")} />
         <br />
         <br />
-
+        <p>{errors.gender?.message}</p>
         <label for="country">Select Country</label>
         <select {...register("country")}>
           <option value="">Select Country</option>
@@ -75,6 +75,7 @@ export const OurForm = () => {
           <option value="India">India</option>
           <option value="China">China</option>
         </select>
+        <p>{errors.country?.message}</p>
         <p>What Foods Do You Like:</p>
         <input type="checkbox" id="pizza" value="pizza" {...register("food")}/>
         <label for="pizza">Pizza</label>
@@ -84,6 +85,7 @@ export const OurForm = () => {
         <label for="sushi">Sushi</label>
         <input type="checkbox" id="momo" value="momo" {...register("food")}/>
         <label for="momo">Momo</label>
+        <p>{errors.food?.message}</p>
         <br/><br/>
         <button>Submit</button>
       </form>
